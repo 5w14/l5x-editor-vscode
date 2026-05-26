@@ -1,0 +1,17 @@
+.git/**
+.gitignore
+.oxfmtrc.json
+.vscode/**
+node_modules/**
+src/**
+webviews/**
+workers/**
+tests/**
+*.vsix
+package-lock.json
+tsconfig.json
+vite.config.ts
+tailwind.config.ts
+postcss.config.js
+*.map
+**/*.map

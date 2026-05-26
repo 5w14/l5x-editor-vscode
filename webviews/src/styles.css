@@ -1,0 +1,1138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --background: var(--vscode-editor-background, #1e1e1e);
+  --foreground: var(--vscode-editor-foreground, #cccccc);
+  --popover: var(--vscode-editorWidget-background, var(--vscode-quickInput-background, #252526));
+  --popover-foreground: var(
+    --vscode-editorWidget-foreground,
+    var(--vscode-editor-foreground, #cccccc)
+  );
+  --card: var(--vscode-editorWidget-background, var(--vscode-editor-background, #252526));
+  --card-foreground: var(
+    --vscode-editorWidget-foreground,
+    var(--vscode-editor-foreground, #cccccc)
+  );
+  --muted: var(--vscode-sideBar-background, var(--vscode-editorWidget-background, #252526));
+  --muted-foreground: var(--vscode-descriptionForeground, #8a8a8a);
+  --accent: var(
+    --vscode-list-hoverBackground,
+    var(--vscode-editor-lineHighlightBackground, #2a2d2e)
+  );
+  --accent-foreground: var(--vscode-list-hoverForeground, var(--vscode-editor-foreground, #cccccc));
+  --border: var(--vscode-panel-border, var(--vscode-contrastBorder, rgba(128, 128, 128, 0.35)));
+  --input: var(
+    --vscode-input-background,
+    color-mix(
+      in srgb,
+      var(--vscode-editorWidget-background, var(--vscode-editor-background, #252526)) 90%,
+      var(--vscode-editor-foreground, #cccccc) 10%
+    )
+  );
+  --ring: var(
+    --vscode-focusBorder,
+    var(--vscode-button-background, color-mix(in srgb, var(--foreground) 58%, var(--background)))
+  );
+  --ladder-wire-thickness: 2px;
+  --ladder-wire-color: color-mix(in srgb, var(--foreground) 78%, transparent);
+  --ladder-insert-color: color-mix(in srgb, var(--foreground) 52%, var(--background));
+  --primary: var(--vscode-button-background, var(--ring));
+  --primary-foreground: var(--vscode-button-foreground, var(--vscode-editor-background, #ffffff));
+  --secondary: var(--vscode-button-secondaryBackground, var(--muted));
+  --secondary-foreground: var(--vscode-button-secondaryForeground, var(--foreground));
+  --destructive: var(
+    --vscode-errorForeground,
+    var(--vscode-editorError-foreground, var(--vscode-inputValidation-errorForeground, #f14c4c))
+  );
+  --destructive-foreground: var(--vscode-button-foreground, #ffffff);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  font-weight: var(--vscode-font-weight, 400);
+  line-height: 1.4;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea,
+table,
+pre,
+code {
+  font-size: inherit;
+}
+
+.ladder-workspace:focus {
+  outline: none;
+}
+
+.tag-dialog input,
+.tag-dialog [cmdk-input] {
+  background: var(
+    --vscode-input-background,
+    var(--vscode-quickInput-background, var(--vscode-editorWidget-background, var(--input)))
+  );
+}
+
+.ladder-toolbar-button {
+  align-items: center;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 5px;
+  min-height: 24px;
+  padding: 2px 8px;
+}
+
+.ladder-toolbar-button:hover {
+  background: color-mix(in srgb, var(--muted) 78%, var(--foreground));
+}
+
+.ladder-toolbar-button:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.ladder-rung-insert-button {
+  align-items: center;
+  background: color-mix(in srgb, var(--muted) 76%, transparent);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  display: inline-flex;
+  height: 16px;
+  justify-content: center;
+  min-width: 34px;
+  outline-offset: 2px;
+  padding: 0;
+}
+
+.ladder-rung-insert-button:hover {
+  background: color-mix(in srgb, var(--muted) 82%, var(--foreground));
+  color: var(--foreground);
+}
+
+.ladder-rung-insert-button:focus-visible {
+  outline: 1px solid var(--ring);
+}
+
+.ladder-rung-status-error {
+  color: var(--vscode-editorError-foreground, #f14c4c);
+  cursor: help;
+  display: flex;
+}
+
+/* Power rails: thin vertical line only */
+.ladder-power-rail {
+  background: linear-gradient(var(--ladder-wire-color), var(--ladder-wire-color)) right top /
+    var(--ladder-wire-thickness) calc(100% - 16px) no-repeat;
+}
+
+.ladder-power-rail-right {
+  background: linear-gradient(var(--ladder-wire-color), var(--ladder-wire-color)) left top /
+    var(--ladder-wire-thickness) calc(100% - 16px) no-repeat;
+}
+
+/* Network: horizontal rail with instructions */
+.ladder-network {
+  --ladder-rail-y: 30px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  inline-size: max(100%, var(--ladder-rail-min-width, 760px));
+  min-height: var(--ladder-rail-min-height, 72px);
+  padding: 0 6px 14px;
+  position: relative;
+  row-gap: 18px;
+}
+
+.ladder-step {
+  align-items: flex-start;
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: 0;
+  min-height: 64px;
+}
+
+.ladder-step-action-start {
+  margin-left: auto;
+}
+
+.ladder-step-branch.ladder-step-condition {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.ladder-network:has(> .ladder-step-action-start) > .ladder-insert-space-trailing {
+  flex: 0 0 24px;
+  min-width: 24px;
+}
+
+.ladder-step-invalid .ladder-instruction,
+.ladder-step-invalid .ladder-branch {
+  outline: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  outline-offset: 2px;
+}
+
+.ladder-insert-space {
+  --ladder-preview-width: 108px;
+  --ladder-preview-height: 56px;
+  --ladder-reserved-width: 144px;
+  align-self: stretch;
+  box-sizing: border-box;
+  flex: 0 0 24px;
+  min-height: 64px;
+  min-width: 24px;
+  position: relative;
+  transition:
+    flex-basis 120ms ease,
+    min-width 120ms ease;
+  z-index: 2;
+}
+
+.ladder-insert-space-trailing {
+  flex: 1 1 56px;
+}
+
+.ladder-network-empty .ladder-insert-space {
+  flex: 1 1 132px;
+}
+
+.ladder-insert-space-receiving,
+.ladder-insert-space-drag-target {
+  flex: 0 0 var(--ladder-reserved-width);
+  min-width: var(--ladder-reserved-width);
+}
+
+.ladder-network-empty .ladder-insert-space-receiving,
+.ladder-network-empty .ladder-insert-space-drag-target {
+  flex: 0 0 var(--ladder-reserved-width);
+}
+
+.ladder-insert-slot {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  color: var(--foreground);
+  cursor: copy;
+  left: 0;
+  margin: 0;
+  min-height: 64px;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  width: 24px;
+  z-index: 3;
+}
+
+.ladder-insert-slot:hover,
+.ladder-insert-slot:focus-visible,
+.ladder-insert-slot-active {
+  background: transparent;
+  outline: none;
+}
+
+.ladder-insert-slot-line {
+  background: color-mix(in srgb, var(--ladder-insert-color) 64%, transparent);
+  height: max(8px, var(--ladder-wire-thickness));
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: calc(var(--ladder-rail-y) - 3px);
+  transition: opacity 120ms ease;
+}
+
+.ladder-insert-affordance {
+  align-items: center;
+  background: color-mix(in srgb, var(--background) 90%, var(--foreground));
+  border: 1px solid color-mix(in srgb, var(--ladder-insert-color) 72%, var(--border));
+  border-radius: 50%;
+  color: color-mix(in srgb, var(--foreground) 74%, var(--background));
+  display: flex;
+  height: 16px;
+  justify-content: center;
+  left: 50%;
+  opacity: 0;
+  position: absolute;
+  top: 22px;
+  transform: translateX(-50%) scale(0.88);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+  width: 16px;
+}
+
+.ladder-insert-slot:hover .ladder-insert-slot-line,
+.ladder-insert-slot:focus-visible .ladder-insert-slot-line,
+.ladder-insert-slot-active .ladder-insert-slot-line,
+.ladder-insert-slot:hover .ladder-insert-affordance,
+.ladder-insert-slot:focus-visible .ladder-insert-affordance,
+.ladder-insert-slot-active .ladder-insert-affordance {
+  opacity: 1;
+}
+
+.ladder-insert-slot:hover .ladder-insert-affordance,
+.ladder-insert-slot:focus-visible .ladder-insert-affordance,
+.ladder-insert-slot-active .ladder-insert-affordance {
+  transform: translateX(-50%) scale(1);
+}
+
+.ladder-drop-preview {
+  align-items: center;
+  background: color-mix(in srgb, var(--background) 88%, var(--ring));
+  border: 1px dashed color-mix(in srgb, var(--ring) 72%, var(--foreground));
+  box-shadow: 0 8px 18px color-mix(in srgb, #000 18%, transparent);
+  box-sizing: border-box;
+  color: var(--foreground);
+  display: flex;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-weight: 700;
+  height: var(--ladder-preview-height, 64px);
+  justify-content: center;
+  letter-spacing: 0;
+  left: 30px;
+  max-height: 62px;
+  max-width: var(--ladder-preview-width);
+  min-width: 0;
+  pointer-events: none;
+  position: absolute;
+  right: auto;
+  top: 4px;
+  width: var(--ladder-preview-width);
+}
+
+.ladder-drop-preview-empty {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.ladder-drop-indicator {
+  display: block;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transform: translate3d(-1000px, -1000px, 0);
+  transition: opacity 40ms linear;
+  z-index: 90;
+}
+
+.ladder-drop-indicator[data-visible="true"] {
+  opacity: 1;
+}
+
+.ladder-drop-indicator-line {
+  background: transparent;
+  box-shadow: none;
+  display: block;
+  height: 44px;
+  transform: translate(-1px, -22px);
+  width: 2px;
+}
+
+.ladder-wire,
+.ladder-branch-entry-wire,
+.ladder-branch-exit-wire {
+  background: var(--ladder-wire-color);
+  flex: 0 0 auto;
+  height: var(--ladder-wire-thickness);
+  min-width: 18px;
+  opacity: 0.78;
+  transform: translateY(var(--ladder-rail-y));
+}
+
+.ladder-wire {
+  display: none;
+}
+
+.ladder-wire-layer {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+.ladder-branch-wire-layer {
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 3;
+}
+
+.ladder-branch-wire-layer line {
+  stroke: var(--ladder-wire-color);
+  stroke-linecap: butt;
+  stroke-width: var(--ladder-wire-thickness);
+  vector-effect: non-scaling-stroke;
+}
+
+.ladder-wire-layer line {
+  stroke: var(--ladder-wire-color);
+  stroke-linecap: butt;
+  stroke-width: var(--ladder-wire-thickness);
+  vector-effect: non-scaling-stroke;
+}
+
+.ladder-network::before {
+  background: transparent;
+  content: "";
+  height: var(--ladder-wire-thickness);
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: var(--ladder-rail-y);
+  z-index: 0;
+  opacity: 0.78;
+}
+
+.ladder-network-root > .ladder-step:first-child > .ladder-wire-before {
+  flex: 0 0 22px;
+}
+
+.ladder-network-root > .ladder-step:first-of-type {
+  margin-left: 0;
+}
+
+.ladder-step > .ladder-wire-after {
+  flex: 0 0 24px;
+  min-width: 24px;
+}
+
+.ladder-network > .ladder-step:last-of-type {
+  flex: 0 0 auto;
+}
+
+.ladder-network-root > .ladder-step:last-of-type > .ladder-wire-after {
+  flex: 1 1 80px;
+  min-width: 36px;
+}
+
+.ladder-network-branch > .ladder-step:last-of-type > .ladder-wire-after {
+  flex: 1 1 28px;
+  min-width: 14px;
+}
+
+.ladder-network-branch .ladder-step > .ladder-wire-after {
+  flex-basis: 24px;
+}
+
+.ladder-network-root {
+  inline-size: 100%;
+  min-inline-size: min(760px, 100%);
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+.ladder-network-branch > .ladder-step:first-child > .ladder-wire-before {
+  flex: 0 0 18px;
+}
+
+.ladder-network-branch > .ladder-step:first-of-type {
+  margin-left: 0;
+}
+
+.ladder-network-output > .ladder-step:first-child > .ladder-wire-before {
+  flex: 1 1 40px;
+}
+
+/* Instruction block */
+.ladder-instruction {
+  display: block;
+  inline-size: var(--ladder-drag-width, auto);
+  min-height: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.ladder-instruction[draggable="true"] {
+  cursor: grab;
+}
+
+.ladder-instruction[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.ladder-rung-selected {
+  background: color-mix(
+    in srgb,
+    var(--vscode-list-activeSelectionBackground, var(--accent)) 50%,
+    transparent
+  );
+  outline: 1px solid var(--ring);
+  outline-offset: -1px;
+}
+
+.ladder-instruction-selected::after {
+  border: 1px solid var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 22%, transparent);
+  content: "";
+  inset: -5px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+}
+
+.ladder-instruction-drag-source {
+  inline-size: 0 !important;
+  max-inline-size: 0 !important;
+  min-inline-size: 0 !important;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ladder-instruction-content {
+  transform-origin: 50% var(--ladder-rail-y);
+  will-change: opacity, transform;
+}
+
+.ladder-instruction-drag-source .ladder-instruction-content {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ladder-instruction-drag-source::before,
+.ladder-instruction-drag-source::after {
+  display: none;
+}
+
+.ladder-instruction-removing {
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ladder-instruction-removing::after {
+  border: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--vscode-editorError-foreground, #f14c4c) 14%, transparent);
+  content: "";
+  inset: -5px;
+  opacity: 0.5;
+  position: absolute;
+  z-index: 3;
+}
+
+.ladder-instruction-move-settled {
+  animation: ladder-instruction-settle 220ms ease-out;
+}
+
+@keyframes ladder-instruction-settle {
+  0% {
+    filter: brightness(1.18);
+    transform: translateY(-3px) scale(0.985);
+  }
+  55% {
+    filter: brightness(1.08);
+    transform: translateY(1px) scale(1.01);
+  }
+  100% {
+    filter: brightness(1);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ladder-instruction-drag-source > .absolute {
+  opacity: 0;
+}
+
+.ladder-origin-placeholder {
+  align-items: center;
+  background: color-mix(in srgb, var(--background) 86%, var(--ring));
+  border: 1px dashed color-mix(in srgb, var(--ring) 72%, var(--foreground));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--background) 80%, transparent),
+    0 8px 20px color-mix(in srgb, #000 16%, transparent);
+  box-sizing: border-box;
+  color: var(--muted-foreground);
+  display: flex;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  height: min(var(--ladder-drag-height, 72px), 72px);
+  justify-content: center;
+  left: 0;
+  letter-spacing: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 6px;
+  width: var(--ladder-drag-width, 136px);
+  z-index: 2;
+}
+
+.ladder-drag-image {
+  align-items: start;
+  background: color-mix(in srgb, var(--background) 84%, var(--ring));
+  border: 1px solid color-mix(in srgb, var(--ring) 72%, var(--border));
+  box-shadow: 0 14px 34px color-mix(in srgb, #000 36%, transparent);
+  box-sizing: border-box;
+  color: var(--foreground);
+  display: grid;
+  font-family: var(--vscode-editor-font-family, monospace);
+  gap: 2px;
+  inline-size: min(var(--ladder-drag-image-width, 136px), 260px);
+  left: -10000px;
+  min-height: max(44px, min(var(--ladder-drag-image-height, 64px), 72px));
+  padding: 8px 10px;
+  pointer-events: none;
+  position: fixed;
+  top: -10000px;
+  z-index: 9999;
+}
+
+.ladder-drag-image strong {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.ladder-drag-image span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder-instruction-delete-pending {
+  z-index: 6;
+}
+
+.ladder-instruction-delete-pending::after {
+  border: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--vscode-editorError-foreground, #f14c4c) 18%, transparent);
+  content: "";
+  inset: -5px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ladder-delete-confirm {
+  background: var(--vscode-editorError-background, var(--input));
+  border: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  color: var(--vscode-editorError-foreground, var(--foreground));
+  font-size: 11px;
+  left: 50%;
+  line-height: 1.2;
+  padding: 4px 7px;
+  pointer-events: none;
+  position: absolute;
+  top: -28px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 40;
+}
+
+.ladder-instruction-actions {
+  align-items: center;
+  display: inline-flex;
+  gap: 3px;
+}
+
+.ladder-breakpoint-button {
+  appearance: none;
+  background: color-mix(in srgb, var(--background) 86%, var(--foreground));
+  border: 1px solid color-mix(in srgb, var(--foreground) 36%, transparent);
+  border-radius: 50%;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  width: 12px;
+}
+
+.ladder-breakpoint-button:hover,
+.ladder-breakpoint-button:focus-visible {
+  border-color: var(--vscode-editorError-foreground, #f14c4c);
+  outline: none;
+}
+
+.ladder-breakpoint-button-enabled {
+  background: var(--vscode-editorError-foreground, #f14c4c);
+  border-color: var(--vscode-editorError-foreground, #f14c4c);
+}
+
+.ladder-instruction-current {
+  z-index: 3;
+}
+
+.ladder-instruction-current::after {
+  border: 2px solid var(--vscode-editorWarning-foreground, #cca700);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--vscode-editorWarning-foreground, #cca700) 22%, transparent);
+  content: "";
+  inset: -6px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.ladder-instruction-current::before {
+  background: var(--vscode-editorWarning-foreground, #cca700);
+  color: var(--background);
+  content: "";
+  height: 8px;
+  left: -15px;
+  position: absolute;
+  top: 26px;
+  transform: rotate(45deg);
+  width: 8px;
+  z-index: 4;
+}
+
+/* Symbol base */
+.ladder-symbol {
+  align-items: start;
+  --ladder-icon-height: 22px;
+  --ladder-icon-top: 19px;
+  --ladder-icon-width: 34px;
+  --ladder-rail-y: 30px;
+  border: 0;
+  background: transparent;
+  box-sizing: border-box;
+  color: var(--foreground);
+  display: grid;
+  grid-template-rows: 18px 34px;
+  inline-size: 108px;
+  min-height: 64px;
+  padding: 0 6px;
+  position: relative;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ladder-symbol:hover {
+  background: color-mix(in srgb, var(--background) 97%, var(--foreground));
+}
+
+.ladder-symbol:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.ladder-symbol-inline {
+  background: transparent;
+}
+
+.ladder-symbol-inline:hover {
+  background: transparent;
+}
+
+.ladder-symbol-inline .ladder-symbol-icon {
+  box-sizing: border-box;
+  color: var(--ladder-wire-color);
+  display: block;
+  height: var(--ladder-icon-height);
+  left: 50%;
+  max-height: var(--ladder-icon-height);
+  max-width: var(--ladder-icon-width);
+  object-fit: contain;
+  position: absolute;
+  top: var(--ladder-icon-top);
+  transform: translateX(-50%);
+  width: var(--ladder-icon-width);
+  z-index: 1;
+}
+
+.ladder-symbol-icon svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.instruction-picker-icon-svg {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  line-height: 0;
+  overflow: hidden;
+  padding: 1px;
+  width: 100%;
+}
+
+.instruction-picker-icon-svg svg {
+  display: block;
+  height: calc(100% + 8px);
+  max-height: none;
+  max-width: none;
+  transform: scale(1.35);
+  width: calc(100% + 14px);
+}
+
+.instruction-picker-filter:hover {
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent-foreground);
+}
+
+.instruction-picker-filter-selected,
+.instruction-picker-filter-selected:hover {
+  background: color-mix(in srgb, var(--secondary) 50%, transparent);
+  color: var(--secondary-foreground);
+}
+
+.instruction-picker-description {
+  display: -webkit-box;
+  line-height: 1.25;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ladder-symbol-actions {
+  line-height: 1;
+  opacity: 0.48;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  transition: opacity 120ms ease;
+  z-index: 4;
+}
+
+.ladder-symbol:hover .ladder-symbol-actions,
+.ladder-symbol:focus-within .ladder-symbol-actions,
+.ladder-instruction-current .ladder-symbol-actions {
+  opacity: 1;
+}
+
+.ladder-symbol-contact,
+.ladder-symbol-coil {
+  --ladder-icon-width: 36px;
+}
+
+/* Box symbols */
+.ladder-symbol-box {
+  border: var(--ladder-wire-thickness) solid var(--ladder-wire-color);
+  background: color-mix(in srgb, var(--background) 94%, var(--muted));
+  display: block;
+  inline-size: var(--ladder-box-width, 180px);
+  min-height: var(--ladder-box-min-height, 56px);
+  padding: 0;
+  position: relative;
+  overflow: visible;
+}
+
+.ladder-symbol-box:hover {
+  background: color-mix(in srgb, var(--background) 91%, var(--foreground));
+}
+
+.ladder-symbol-name,
+.ladder-symbol-operands {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.ladder-symbol-name {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  margin-top: 46px;
+}
+
+.ladder-symbol-operands {
+  color: var(--foreground);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  position: absolute;
+  right: 18px;
+  text-overflow: ellipsis;
+  top: 1px;
+  white-space: nowrap;
+}
+
+.ladder-symbol-inline .ladder-inline-input {
+  margin-top: 0;
+}
+
+.ladder-box-title {
+  background: color-mix(in srgb, var(--muted) 82%, var(--background));
+  border-bottom: 1px solid var(--border);
+  display: block;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  padding: 0 22px 0 8px;
+  white-space: nowrap;
+}
+
+.ladder-box-row {
+  display: grid;
+  grid-template-columns: var(--ladder-box-label-width, 58px) minmax(0, 1fr);
+  gap: 5px;
+  line-height: 17px;
+  padding: 0 8px;
+  text-align: left;
+}
+
+.ladder-box-row-output .ladder-box-label {
+  color: color-mix(in srgb, var(--muted-foreground) 72%, var(--foreground));
+}
+
+.ladder-box-row-output .ladder-box-operand {
+  color: var(--foreground);
+}
+
+.ladder-box-row-editing {
+  grid-template-columns: var(--ladder-box-label-width, 58px) minmax(0, 1fr) 18px;
+  padding-right: 5px;
+}
+
+.ladder-box-label {
+  color: var(--muted-foreground);
+  display: block;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 10px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder-box-operand {
+  display: block;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  font-weight: 400;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder-box-output-list {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: var(--ladder-box-output-width, 0px);
+  left: calc(100% + var(--ladder-box-output-gap, 7px));
+  max-width: var(--ladder-box-output-width, 0px);
+  position: absolute;
+  top: var(--ladder-box-output-top, 34px);
+  z-index: 1;
+}
+
+.ladder-box-output-item {
+  color: var(--muted-foreground);
+  display: block;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  line-height: 15px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ladder-box-output-item-active {
+  color: var(--success, #2aa84a);
+  font-weight: 700;
+}
+
+/* Inline editing inputs inside symbols */
+.ladder-inline-input {
+  background: var(--input);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 11px;
+  line-height: inherit;
+  padding: 1px 3px;
+  text-align: center;
+  width: 100%;
+  z-index: 2;
+}
+
+.ladder-inline-input:focus {
+  outline: 1px solid var(--ring);
+}
+
+.ladder-symbol-box .ladder-inline-input {
+  border-radius: 2px;
+  font-size: 10px;
+  height: 17px;
+  min-height: 0;
+  padding: 0 3px;
+  text-align: right;
+}
+
+.ladder-box-operand-button,
+.ladder-box-edit-button {
+  background: color-mix(in srgb, var(--background) 88%, var(--muted));
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  cursor: pointer;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+.ladder-box-operand-button {
+  block-size: 17px;
+  inline-size: 18px;
+  line-height: 13px;
+  padding: 0;
+}
+
+.ladder-box-edit-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+  padding: 4px 5px 5px 8px;
+}
+
+.ladder-box-edit-button {
+  block-size: 18px;
+  font-size: 10px;
+  inline-size: 18px;
+  line-height: 14px;
+  min-width: 0;
+  padding: 0;
+}
+
+.ladder-box-edit-button-add {
+  margin-right: auto;
+}
+
+.ladder-box-operand-button:hover,
+.ladder-box-edit-button:hover {
+  background: color-mix(in srgb, var(--background) 82%, var(--foreground));
+}
+
+/* Branch styling */
+.ladder-branch {
+  --ladder-branch-rail-color: var(--ladder-wire-color);
+  display: grid;
+  grid-auto-rows: auto;
+  inline-size: var(--ladder-branch-min-width, 420px);
+  min-height: var(--ladder-branch-min-height, 64px);
+  min-width: var(--ladder-branch-min-width, 420px);
+  padding: 0;
+  position: relative;
+  transition:
+    inline-size 120ms ease,
+    min-height 120ms ease,
+    min-width 120ms ease;
+  z-index: 1;
+}
+
+.ladder-branch-lane {
+  align-items: flex-start;
+  display: flex;
+  min-height: var(--ladder-lane-min-height, 64px);
+  position: relative;
+  transition: min-height 120ms ease;
+  z-index: 1;
+}
+
+.ladder-branch-lane + .ladder-branch-lane {
+  border-top: 0;
+}
+
+.ladder-branch-delete-pending,
+.ladder-branch-lane-delete-pending {
+  background: color-mix(in srgb, var(--vscode-editorError-foreground, #f14c4c) 8%, transparent);
+}
+
+.ladder-branch-delete-pending::after,
+.ladder-branch-lane-delete-pending::after {
+  border: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--vscode-editorError-foreground, #f14c4c) 18%, transparent);
+  content: "";
+  inset: -5px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 8;
+}
+
+.ladder-branch-delete-confirm,
+.ladder-branch-lane-delete-confirm {
+  background: var(--vscode-editorError-background, var(--input));
+  border: 1px solid var(--vscode-editorError-foreground, #f14c4c);
+  color: var(--vscode-editorError-foreground, var(--foreground));
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 4px 7px;
+  pointer-events: none;
+  position: absolute;
+  top: -28px;
+  white-space: nowrap;
+  z-index: 40;
+}
+
+.ladder-branch-delete-confirm {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ladder-branch-lane-delete-confirm {
+  left: 18px;
+}
+
+.ladder-branch .ladder-network {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-height: var(--ladder-lane-min-height, 64px);
+  min-inline-size: 0;
+  padding: 0 0 4px;
+  width: 100%;
+}
+
+.ladder-branch .ladder-network::before {
+  left: 0;
+  right: 0;
+}
+
+.ladder-branch .ladder-step:first-child > .ladder-wire-before {
+  flex: 0 0 0;
+}
+
+.ladder-branch .ladder-step:first-of-type {
+  margin-left: 0;
+}

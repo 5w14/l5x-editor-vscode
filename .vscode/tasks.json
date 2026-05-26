@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PLC: Watch Webviews",
+      "type": "npm",
+      "script": "dev:webviews",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "PLC: Watch Extension Host",
+      "type": "npm",
+      "script": "dev:extension",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "PLC: Build",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": "$tsc"
+    }
+  ]
+}
